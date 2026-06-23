@@ -36,6 +36,12 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-node-
 
+      - name: Install library dependencies
+        run: npm ci
+
+      - name: Build library
+        run: npm run build
+
       - name: Install dependencies
         working-directory: demo
         run: npm ci --legacy-peer-deps

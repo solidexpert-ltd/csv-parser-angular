@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from "@angular/core";
+import { Component, OnInit, Inject } from "@angular/core";
 import { CommonModule, DOCUMENT } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { CsvImporterComponent } from "@solidexpert/csv-importer-angular";
@@ -471,11 +471,11 @@ interface ImportResult {
   ],
 })
 export class AppComponent implements OnInit {
-  private readonly document = inject(DOCUMENT);
-
   isOpen = false;
   darkMode = false;
   lastResult: ImportResult | null = null;
+
+  constructor(@Inject(DOCUMENT) private readonly document: Document) {}
 
   ngOnInit(): void {
     this.updateBodyTheme();

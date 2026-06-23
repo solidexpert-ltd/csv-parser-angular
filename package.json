@@ -18,6 +18,7 @@
   },
   "scripts": {
     "build": "ng-packagr -p ng-package.json",
+    "pack:demo": "npm run build && cd dist && npm pack --pack-destination .",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
