@@ -12,84 +12,18 @@
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
   min-height: 100vh;
-  color: #e8e8e8;
-}
+  transition: background 0.3s ease, color 0.3s ease;
 
-// Apply dark theme variables by default
-:root {
-  color-scheme: dark;
+  &.app-dark {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #e8e8e8;
+    color-scheme: dark;
+  }
 
-  // BACKGROUND
-  --color-background: #0e1116;
-  --color-background-main: var(--color-background);
-  --color-background-modal: #171a20;
-  --color-background-modal-hover: #2e323c;
-  --color-background-modal-veil: #0e1116;
-  --color-background-modal-shadow: #0e1116;
-  --color-background-modal-shade: #171a20;
-
-  --color-tertiary: #{$gray-900};
-  --color-tertiary-hover: #{$gray-800};
-  --color-tertiary-focus: #{$gray-800};
-  --color-tertiary-disabled: #{$gray-200};
-
-  --color-background-menu: #{$gray-900};
-  --color-background-menu-hover: #{$gray-800};
-
-  // TEXT
-  --color-text-strong: #{$gray-100};
-  --color-text: #{$gray-300};
-  --color-text-soft: #{$gray-500};
-
-  --color-text-on-tertiary: #{$base-white};
-  --color-text-on-tertiary-disabled: #{$gray-500};
-
-  --color-error: #{$error-800};
-  --color-text-error: #{$error-500};
-  --color-background-error: #{$error-500};
-  --color-background-error-hover: #{$error-600};
-  --color-background-error-soft: #{$error-200};
-
-  // INPUT
-  --color-input-background: #{$gray-900};
-  --color-input-background-soft: #{$gray-800};
-  --color-input-border: #{$gray-700};
-  --color-input-placeholder: #{$gray-700};
-  --color-input-text-disabled: #{$gray-700};
-  --color-input-disabled: #171a20;
-
-  --color-border: #{$gray-800};
-
-  --color-background-small-button-selected: #{$gray-700};
-  --color-background-small-button-hover: #{$gray-900};
-  --color-text-small-button: $base-white;
-
-  // BUTTON
-  --color-button: #{$primary-50};
-  --color-button-hover: #{$primary-100};
-  --color-button-disabled: #{$primary-100};
-
-  --color-button-text: #171a20;
-  --color-button-text-disabled: #171a20;
-
-  --color-button-border: transparent;
-
-  // BORDER
-  --color-border: #{$gray-700};
-  --color-border-soft: #{$gray-800};
-
-  // ICONS
-  --color-icon: #{$gray-300};
-
-  // SHADOW
-  --color-bisel: rgba(255, 255, 255, 0.05);
-
-  // BRAND
-  --color-csv-import-text: var(--color-text);
-
-  // STEPPER
-  --color-stepper: #{$gray-cool-800};
-  --color-stepper-active: #{$success-300};
+  &.app-light {
+    background: linear-gradient(135deg, #f8f9fc 0%, #eef1f8 50%, #e4e9f2 100%);
+    color: #1a1a2e;
+    color-scheme: light;
+  }
 }

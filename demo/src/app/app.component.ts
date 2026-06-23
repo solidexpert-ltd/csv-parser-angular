@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CsvImporterComponent } from '@solidexpert/csv-importer-angular';
 
@@ -29,7 +29,7 @@ interface ImportResult {
   standalone: true,
   imports: [CommonModule, FormsModule, CsvImporterComponent],
   template: `
-    <div class="app">
+    <div class="app" [class.app-dark]="darkMode" [class.app-light]="!darkMode">
       <header class="header">
         <div class="logo">
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256" fill="currentColor">
@@ -44,7 +44,7 @@ interface ImportResult {
         <div class="controls">
           <div class="control-group">
             <label class="toggle">
-              <input type="checkbox" [(ngModel)]="darkMode" />
+              <input type="checkbox" [(ngModel)]="darkMode" (ngModelChange)="updateBodyTheme()" />
               <span class="toggle-slider"></span>
               <span class="toggle-label">Dark Mode</span>
             </label>
@@ -119,6 +119,122 @@ interface ImportResult {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .app-dark {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #e8e8e8;
+
+      .subtitle {
+        color: #a0a0a0;
+      }
+
+      .controls,
+      .result-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .toggle .toggle-slider {
+        background: #3a3a5c;
+      }
+
+      .stat .stat-value {
+        color: #fff;
+      }
+
+      .stat .stat-label {
+        color: #a0a0a0;
+      }
+
+      .result-preview h4 {
+        color: #d0d0d0;
+      }
+
+      .preview-table-container {
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .preview-table th,
+      .preview-table td {
+        border-bottom-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .preview-table th {
+        background: rgba(122, 94, 248, 0.2);
+        color: #c4b5fd;
+      }
+
+      .preview-table tbody tr:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .preview-table td {
+        color: #d0d0d0;
+      }
+
+      .footer {
+        color: #666;
+      }
+    }
+
+    .app-light {
+      background: linear-gradient(135deg, #f8f9fc 0%, #eef1f8 50%, #e4e9f2 100%);
+      color: #1a1a2e;
+
+      .subtitle {
+        color: #64748b;
+      }
+
+      .controls,
+      .result-card {
+        background: rgba(255, 255, 255, 0.85);
+        border-color: rgba(0, 0, 0, 0.08);
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      }
+
+      .toggle .toggle-slider {
+        background: #cbd5e1;
+      }
+
+      .stat .stat-value {
+        color: #1e293b;
+      }
+
+      .stat .stat-label {
+        color: #64748b;
+      }
+
+      .result-preview h4 {
+        color: #475569;
+      }
+
+      .preview-table-container {
+        border-color: rgba(0, 0, 0, 0.08);
+      }
+
+      .preview-table th,
+      .preview-table td {
+        border-bottom-color: rgba(0, 0, 0, 0.06);
+      }
+
+      .preview-table th {
+        background: rgba(122, 94, 248, 0.12);
+        color: #5b21b6;
+      }
+
+      .preview-table tbody tr:hover {
+        background: rgba(122, 94, 248, 0.04);
+      }
+
+      .preview-table td {
+        color: #334155;
+      }
+
+      .footer {
+        color: #94a3b8;
+      }
     }
 
     .header {
@@ -148,7 +264,6 @@ interface ImportResult {
     }
 
     .subtitle {
-      color: #a0a0a0;
       font-size: 1.1rem;
     }
 
@@ -166,10 +281,9 @@ interface ImportResult {
       align-items: center;
       gap: 2rem;
       padding: 1.5rem 2rem;
-      background: rgba(255, 255, 255, 0.05);
       backdrop-filter: blur(10px);
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid transparent;
     }
 
     .control-group {
@@ -191,7 +305,6 @@ interface ImportResult {
         position: relative;
         width: 48px;
         height: 26px;
-        background: #3a3a5c;
         border-radius: 13px;
         transition: all 0.3s ease;
 
@@ -251,10 +364,9 @@ interface ImportResult {
       width: 100%;
       max-width: 800px;
       padding: 2rem;
-      background: rgba(255, 255, 255, 0.05);
       backdrop-filter: blur(10px);
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid transparent;
 
       h3 {
         margin-bottom: 1.5rem;
@@ -277,12 +389,10 @@ interface ImportResult {
       .stat-value {
         font-size: 2rem;
         font-weight: 700;
-        color: #fff;
       }
 
       .stat-label {
         font-size: 0.85rem;
-        color: #a0a0a0;
         text-transform: uppercase;
         letter-spacing: 0.5px;
       }
@@ -293,14 +403,13 @@ interface ImportResult {
         margin-bottom: 1rem;
         font-size: 1rem;
         font-weight: 500;
-        color: #d0d0d0;
       }
     }
 
     .preview-table-container {
       overflow-x: auto;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid transparent;
     }
 
     .preview-table {
@@ -311,36 +420,36 @@ interface ImportResult {
       th, td {
         padding: 0.75rem 1rem;
         text-align: left;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid transparent;
       }
 
       th {
-        background: rgba(122, 94, 248, 0.2);
         font-weight: 600;
-        color: #c4b5fd;
-      }
-
-      tbody tr:hover {
-        background: rgba(255, 255, 255, 0.05);
-      }
-
-      td {
-        color: #d0d0d0;
       }
     }
 
     .footer {
       text-align: center;
       padding: 2rem;
-      color: #666;
       font-size: 0.875rem;
     }
   `]
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
+  private readonly document = inject(DOCUMENT);
+
   isOpen = false;
   darkMode = true;
   lastResult: ImportResult | null = null;
+
+  ngOnInit(): void {
+    this.updateBodyTheme();
+  }
+
+  updateBodyTheme(): void {
+    this.document.body.classList.toggle('app-dark', this.darkMode);
+    this.document.body.classList.toggle('app-light', !this.darkMode);
+  }
 
   template: Template = {
     columns: [
