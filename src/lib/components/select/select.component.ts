@@ -11,8 +11,8 @@ import { CommonModule } from "@angular/common";
 import { InputOption } from "../../types";
 
 @Component({
-  selector: "csv-select",
   standalone: true,
+  selector: "csv-select",
   imports: [CommonModule],
   template: `
     <div
@@ -45,13 +45,7 @@ import { InputOption } from "../../types";
       </div>
 
       @if (isOpen) {
-        <div
-          class="options"
-          [style.top.px]="dropdownPosition.top"
-          [style.left.px]="dropdownPosition.left"
-          [style.width.px]="dropdownPosition.width"
-          #optionsRef
-        >
+        <div class="options" #optionsRef>
           <div class="inner">
             @if (placeholder) {
               <button
@@ -97,7 +91,6 @@ export class SelectComponent {
   @ViewChild("optionsRef") optionsRef!: ElementRef;
 
   isOpen: boolean = false;
-  dropdownPosition = { top: 0, left: 0, width: 0 };
 
   get optionKeys(): string[] {
     return Object.keys(this.options);
@@ -124,15 +117,6 @@ export class SelectComponent {
 
   toggleOpen(): void {
     if (this.disabled) return;
-
-    if (!this.isOpen && this.inputRef?.nativeElement) {
-      const rect = this.inputRef.nativeElement.getBoundingClientRect();
-      this.dropdownPosition = {
-        top: rect.bottom + window.scrollY + 4,
-        left: rect.left + window.scrollX,
-        width: rect.width,
-      };
-    }
     this.isOpen = !this.isOpen;
   }
 
