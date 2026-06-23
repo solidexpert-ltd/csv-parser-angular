@@ -4,84 +4,84 @@
   color-scheme: light;
 
   // BACKGROUND
-
-  --color-background: #{$gray-100};
-  --color-background-main: #{$base-white};
+  --color-background: #{$gray-50};
+  --color-background-main: var(--color-background);
   --color-background-modal: #{$base-white};
-  --color-background-modal-hover: #{$base-white};
-  --color-background-modal-veil: #0e1116;
-  --color-background-modal-shadow: transparent;
-  --color-background-modal-shade: #{$gray-100};
+  --color-background-modal-hover: #{$gray-100};
+  --color-background-modal-veil: #{$gray-100};
+  --color-background-modal-shadow: #{$gray-200};
+  --color-background-modal-shade: #{$gray-50};
+  --color-background-modal-backdrop: #{rgba($base-black, 0.45)};
 
-  --color-tertiary: #{$base-white};
-  --color-tertiary-hover: #{$gray-100};
-  --color-tertiary-focus: #{$base-white};
-  --color-tertiary-disabled: #{$gray-200};
+  --color-tertiary: #{$gray-100};
+  --color-tertiary-hover: #{$gray-200};
+  --color-tertiary-focus: #{$gray-200};
+  --color-tertiary-disabled: #{$gray-50};
 
   --color-background-menu: #{$base-white};
   --color-background-menu-hover: #{$gray-100};
 
   // TEXT
-
   --color-text-strong: #{$gray-900};
-  --color-text: #{$gray-800};
+  --color-text: #{$gray-700};
   --color-text-soft: #{$gray-500};
 
-  --color-text-on-tertiary: #{$gray-700};
-  --color-text-on-tertiary-disabled: #{$gray-500};
+  --color-text-on-tertiary: #{$gray-900};
+  --color-text-on-tertiary-disabled: #{$gray-400};
 
-  --color-error: #{$error-200};
-  --color-text-error: #{$error-500};
+  --color-text-error: #{$error-600};
   --color-background-error: #{$error-500};
   --color-background-error-hover: #{$error-600};
-  --color-background-error-soft: #{$error-200};
+  --color-background-error-soft: #{$error-100};
 
   // INPUT
-
   --color-input-background: #{$base-white};
-  --color-input-background-soft: #{$gray-300};
-  --color-input-border: #{$gray-700};
-  --color-input-placeholder: #{$gray-700};
-  --color-input-text-disabled: #{$gray-700};
-  --color-input-disabled: #{$gray-50};
+  --color-input-background-soft: #{$gray-100};
+  --color-input-border: #{$gray-300};
+  --color-input-placeholder: #{$gray-400};
+  --color-input-text-disabled: #{$gray-400};
+  --color-input-disabled: #{$gray-100};
 
-  --color-border: #{$gray-800};
+  --color-background-small-button-selected: #{$gray-200};
+  --color-background-small-button-hover: #{$gray-100};
+  --color-text-small-button: #{$gray-900};
 
-  --color-background-small-button-selected: #{$gray-100};
-  --color-background-small-button-hover: #{$gray-50};
-  --color-text-small-button: var(--color-text);
-
-  // BUTTON (default)
-
-  --color-button: #{$base-white};
-  --color-button-hover: #{$gray-100};
-  --color-button-disabled: #{$gray-25};
-
-  --color-button-text: var(--color-text-soft);
-  --color-button-text-disabled: #{$gray-300};
-
+  // BUTTON
+  --color-button: var(--color-primary);
+  --color-button-hover: var(--color-primary-hover);
+  --color-button-disabled: var(--color-primary-disabled);
+  --color-button-text: #{$base-white};
+  --color-button-text-disabled: #{$gray-500};
   --color-button-border: #{$gray-300};
 
   // BORDER
-
-  --color-border: #{$gray-300};
-  --color-border-soft: #{$gray-200};
+  --color-border: #{$gray-200};
+  --color-border-soft: #{$gray-100};
+  --color-border-dashed: #{$gray-300};
 
   // ICONS
+  --color-icon: #{$gray-500};
 
-  --color-icon: #{$gray-cool-900};
+  // SHADOW & FOCUS
+  --color-bisel: #{rgba($base-black, 0.05)};
+  --shadow-modal: 0 25px 50px -12px #{rgba($base-black, 0.15)};
+  --shadow-content: 0 4px 12px #{rgba($base-black, 0.08)};
+  --shadow-dropdown: 0 4px 12px #{rgba($base-black, 0.1)};
+  --shadow-tooltip: 0 2px 8px #{rgba($base-black, 0.1)};
+  --shadow-focus-primary: 0 0 0 2px #{rgba($primary-600, 0.2)};
+  --shadow-card: 0 4px 24px #{rgba($base-black, 0.06)};
 
-  // SHADOW
-
-  --color-bisel: rgba(0, 0, 0, 0.05);
+  // PRIMARY / SUCCESS TINTS
+  --color-primary-subtle: #{rgba($primary-600, 0.05)};
+  --color-primary-muted: #{rgba($primary-600, 0.1)};
+  --color-primary-emphasis: #{rgba($primary-600, 0.12)};
+  --color-primary-text-emphasis: #{$primary-800};
+  --color-success-subtle: #{rgba($success-500, 0.15)};
 
   // BRAND
-
-  --color-csv-import-text: #130638;
+  --color-csv-import-text: var(--color-text);
 
   // STEPPER
-
-  --color-stepper: #{$gray-cool-300};
-  --color-stepper-active: #{$success-300};
+  --color-stepper: #{$gray-200};
+  --color-stepper-active: #{$success-500};
 }
-

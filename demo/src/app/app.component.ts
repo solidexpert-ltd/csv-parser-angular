@@ -140,134 +140,66 @@ interface ImportResult {
         min-height: 100vh;
         display: flex;
         flex-direction: column;
-        transition:
-          background 0.3s ease,
-          color 0.3s ease;
+        transition: background 0.3s ease, color 0.3s ease;
+        background: inherit;
+        color: inherit;
       }
 
-      .app-dark {
-        background: linear-gradient(
-          135deg,
-          #1a1a2e 0%,
-          #16213e 50%,
-          #0f3460 100%
-        );
-        color: #e8e8e8;
-
-        .subtitle {
-          color: #a0a0a0;
-        }
-
-        .controls,
-        .result-card {
-          background: rgba(255, 255, 255, 0.05);
-          border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        .toggle .toggle-slider {
-          background: #3a3a5c;
-        }
-
-        .stat .stat-value {
-          color: #fff;
-        }
-
-        .stat .stat-label {
-          color: #a0a0a0;
-        }
-
-        .result-preview h4 {
-          color: #d0d0d0;
-        }
-
-        .preview-table-container {
-          border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        .preview-table th,
-        .preview-table td {
-          border-bottom-color: rgba(255, 255, 255, 0.1);
-        }
-
-        .preview-table th {
-          background: rgba(122, 94, 248, 0.2);
-          color: #c4b5fd;
-        }
-
-        .preview-table tbody tr:hover {
-          background: rgba(255, 255, 255, 0.05);
-        }
-
-        .preview-table td {
-          color: #d0d0d0;
-        }
-
-        .footer {
-          color: #666;
-        }
+      .subtitle {
+        color: var(--demo-text-muted);
+        font-size: 1.1rem;
       }
 
-      .app-light {
-        background: linear-gradient(
-          135deg,
-          #f8f9fc 0%,
-          #eef1f8 50%,
-          #e4e9f2 100%
-        );
-        color: #1a1a2e;
+      .controls,
+      .result-card {
+        background: var(--demo-surface);
+        border-color: var(--demo-surface-border);
+      }
 
-        .subtitle {
-          color: #64748b;
-        }
+      .result-card {
+        box-shadow: var(--shadow-card);
+      }
 
-        .controls,
-        .result-card {
-          background: rgba(255, 255, 255, 0.85);
-          border-color: rgba(0, 0, 0, 0.08);
-          box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
-        }
+      .toggle .toggle-slider {
+        background: var(--demo-toggle-off);
+      }
 
-        .toggle .toggle-slider {
-          background: #cbd5e1;
-        }
+      .stat .stat-value {
+        color: var(--demo-stat-value);
+      }
 
-        .stat .stat-value {
-          color: #1e293b;
-        }
+      .stat .stat-label {
+        color: var(--demo-text-muted);
+      }
 
-        .stat .stat-label {
-          color: #64748b;
-        }
+      .result-preview h4 {
+        color: var(--demo-text-muted);
+      }
 
-        .result-preview h4 {
-          color: #475569;
-        }
+      .preview-table-container {
+        border-color: var(--demo-surface-border);
+      }
 
-        .preview-table-container {
-          border-color: rgba(0, 0, 0, 0.08);
-        }
+      .preview-table th,
+      .preview-table td {
+        border-bottom-color: var(--demo-surface-border);
+      }
 
-        .preview-table th,
-        .preview-table td {
-          border-bottom-color: rgba(0, 0, 0, 0.06);
-        }
+      .preview-table th {
+        background: var(--demo-table-header-bg);
+        color: var(--demo-table-header-text);
+      }
 
-        .preview-table th {
-          background: rgba(122, 94, 248, 0.12);
-          color: #5b21b6;
-        }
+      .preview-table tbody tr:hover {
+        background: var(--demo-table-row-hover);
+      }
 
-        .preview-table tbody tr:hover {
-          background: rgba(122, 94, 248, 0.04);
-        }
+      .preview-table td {
+        color: var(--demo-table-cell-text);
+      }
 
-        .preview-table td {
-          color: #334155;
-        }
-
-        .footer {
-          color: #94a3b8;
-        }
+      .footer {
+        color: var(--demo-footer-text);
       }
 
       .header {
@@ -283,13 +215,17 @@ interface ImportResult {
         margin-bottom: 0.5rem;
 
         svg {
-          color: #7a5ef8;
+          color: var(--color-primary);
         }
 
         h1 {
           font-size: 2rem;
           font-weight: 700;
-          background: linear-gradient(135deg, #7a5ef8, #a78bfa);
+          background: linear-gradient(
+            135deg,
+            var(--color-primary),
+            var(--color-primary-hover)
+          );
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -297,7 +233,6 @@ interface ImportResult {
       }
 
       .subtitle {
-        font-size: 1.1rem;
       }
 
       .main {
@@ -348,14 +283,14 @@ interface ImportResult {
             left: 3px;
             width: 20px;
             height: 20px;
-            background: #fff;
+            background: var(--color-text-on-primary);
             border-radius: 50%;
             transition: all 0.3s ease;
           }
         }
 
         input:checked + .toggle-slider {
-          background: #7a5ef8;
+          background: var(--color-primary);
 
           &::before {
             transform: translateX(22px);
@@ -373,19 +308,23 @@ interface ImportResult {
         align-items: center;
         gap: 0.5rem;
         padding: 0.75rem 1.5rem;
-        background: linear-gradient(135deg, #7a5ef8, #6941c6);
-        color: #fff;
+        background: linear-gradient(
+          135deg,
+          var(--color-primary),
+          var(--color-primary-hover)
+        );
+        color: var(--color-text-on-primary);
         border: none;
         border-radius: 10px;
         font-size: 1rem;
         font-weight: 600;
         cursor: pointer;
         transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(122, 94, 248, 0.3);
+        box-shadow: var(--shadow-focus-primary);
 
         &:hover {
           transform: translateY(-2px);
-          box-shadow: 0 6px 20px rgba(122, 94, 248, 0.4);
+          box-shadow: var(--shadow-dropdown);
         }
 
         &:active {
@@ -404,7 +343,7 @@ interface ImportResult {
         h3 {
           margin-bottom: 1.5rem;
           font-size: 1.25rem;
-          color: #7a5ef8;
+          color: var(--color-primary);
         }
       }
 
@@ -484,6 +423,8 @@ export class AppComponent implements OnInit {
   updateBodyTheme(): void {
     this.document.body.classList.toggle("app-dark", this.darkMode);
     this.document.body.classList.toggle("app-light", !this.darkMode);
+    this.document.body.classList.toggle("CSVImporter-dark", this.darkMode);
+    this.document.body.classList.toggle("CSVImporter-light", !this.darkMode);
   }
 
   template: Template = {

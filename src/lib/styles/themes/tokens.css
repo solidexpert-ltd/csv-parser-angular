@@ -1,0 +1,133 @@
+/**
+ * CSV Importer design tokens
+ *
+ * Import in your app to override theme colors:
+ *
+ *   @import '@solidexpert/csv-importer-angular/styles/themes/index.scss';
+ *
+ * Or override at runtime via [customStyles] / CSS:
+ *
+ *   .CSVImporter-light { --color-primary: #10b981; }
+ *   .CSVImporter-dark  { --color-primary: #34d399; }
+ *
+ * Brand tokens (--color-primary, etc.) can also be set on :root.
+ */
+
+/* Shared brand tokens (both themes) */
+:root,
+.csv-importer,
+.CSVImporter-light,
+.CSVImporter-dark {
+  --color-primary: #7a5ef8;
+  --color-primary-hover: #6941c6;
+  --color-primary-focus: #7a5ef8;
+  --color-primary-disabled: #e9d7fe;
+  --color-primary-button-disabled: #344054;
+
+  --color-secondary: #1d2939;
+  --color-secondary-hover: #475467;
+  --color-secondary-focus: #1d2939;
+  --color-secondary-disabled: #344054;
+
+  --color-text-on-primary: #ffffff;
+  --color-text-on-primary-disabled: #667085;
+  --color-text-on-primary-button-disabled: #ffffff;
+  --color-text-on-secondary: #f2f4f7;
+  --color-text-on-secondary-disabled: #475467;
+
+  --color-progress-bar: #039855;
+  --color-success: rgba(18, 183, 106, 0.88);
+  --color-emphasis: #0ba5ec;
+  --color-attention: rgba(248, 203, 44, 0.88);
+  --color-importer-link: #0086c9;
+}
+
+/* Light theme surface tokens */
+.CSVImporter-light {
+  --color-background: #f9fafb;
+  --color-background-main: var(--color-background);
+  --color-background-modal: #ffffff;
+  --color-background-modal-hover: #f2f4f7;
+  --color-background-modal-veil: #f2f4f7;
+  --color-background-modal-shadow: #eaecf0;
+  --color-background-modal-shade: #f9fafb;
+  --color-background-modal-backdrop: rgba(0, 0, 0, 0.45);
+
+  --color-text-strong: #101828;
+  --color-text: #344054;
+  --color-text-soft: #667085;
+
+  --color-input-background: #ffffff;
+  --color-input-background-soft: #f2f4f7;
+  --color-input-border: #d0d5dd;
+  --color-input-placeholder: #98a2b3;
+
+  --color-border: #eaecf0;
+  --color-border-soft: #f2f4f7;
+  --color-border-dashed: #d0d5dd;
+
+  --color-button: var(--color-primary);
+  --color-button-hover: var(--color-primary-hover);
+  --color-button-text: #ffffff;
+  --color-button-border: #d0d5dd;
+
+  --shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  --shadow-content: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-dropdown: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-tooltip: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-focus-primary: 0 0 0 2px rgba(122, 94, 248, 0.2);
+
+  --color-primary-subtle: rgba(122, 94, 248, 0.05);
+  --color-primary-muted: rgba(122, 94, 248, 0.1);
+  --color-primary-emphasis: rgba(122, 94, 248, 0.12);
+  --color-primary-text-emphasis: #53389e;
+  --color-success-subtle: rgba(18, 183, 106, 0.15);
+
+  --color-stepper: #eaecf0;
+  --color-stepper-active: #12b76a;
+}
+
+/* Dark theme surface tokens */
+.CSVImporter-dark {
+  --color-background: #0e1116;
+  --color-background-main: var(--color-background);
+  --color-background-modal: #171a20;
+  --color-background-modal-hover: #2e323c;
+  --color-background-modal-veil: #0e1116;
+  --color-background-modal-shadow: #0e1116;
+  --color-background-modal-shade: #1f2229;
+  --color-background-modal-backdrop: rgba(14, 17, 22, 0.85);
+
+  --color-text-strong: #f2f4f7;
+  --color-text: #d0d5dd;
+  --color-text-soft: #667085;
+
+  --color-input-background: #101828;
+  --color-input-background-soft: #1d2939;
+  --color-input-border: #344054;
+  --color-input-placeholder: #344054;
+
+  --color-border: #344054;
+  --color-border-soft: #1d2939;
+  --color-border-dashed: #344054;
+
+  --color-button: #f9f5ff;
+  --color-button-hover: #f4ebff;
+  --color-button-text: #171a20;
+  --color-button-border: #344054;
+
+  --shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  --shadow-content: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-dropdown: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-tooltip: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --shadow-focus-primary: 0 0 0 2px rgba(122, 94, 248, 0.2);
+
+  --color-primary-subtle: rgba(122, 94, 248, 0.05);
+  --color-primary-muted: rgba(122, 94, 248, 0.1);
+  --color-primary-emphasis: rgba(122, 94, 248, 0.2);
+  --color-primary-text-emphasis: #d6bbfb;
+  --color-success-subtle: rgba(18, 183, 106, 0.15);
+
+  --color-stepper: #30374f;
+  --color-stepper-active: #6ce9a6;
+}

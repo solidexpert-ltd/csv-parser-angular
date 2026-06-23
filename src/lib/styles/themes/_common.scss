@@ -1,19 +1,21 @@
 @import '../colors';
 
-:root {
-  // BACKGROUND
+// Brand & semantic tokens shared across themes.
+// Override via [customStyles] (sets :root) or on .CSVImporter-light / .CSVImporter-dark.
+:root,
+.csv-importer,
+.CSVImporter-light,
+.CSVImporter-dark {
   --color-primary: #{$primary-600};
   --color-primary-hover: #{$primary-700};
   --color-primary-focus: #{$primary-600};
   --color-primary-disabled: #{$primary-200};
-  --color-primary-button-disabled: #3f3b55;
+  --color-primary-button-disabled: #{$gray-700};
 
   --color-secondary: #{$gray-800};
   --color-secondary-hover: #{$gray-600};
   --color-secondary-focus: #{$gray-800};
   --color-secondary-disabled: #{$gray-700};
-
-  // TEXT
 
   --color-text-on-primary: #{$base-white};
   --color-text-on-primary-disabled: #{$gray-500};
@@ -23,20 +25,16 @@
   --color-text-on-secondary-disabled: #{$gray-600};
 
   --color-progress-bar: #{$green-600};
-
-  --color-success: rgba(18, 183, 106, 0.88);
+  --color-success: #{rgba($success-500, 0.88)};
   --color-emphasis: #{$blue-light-500};
-  --color-error: rgba(252, 93, 93, 0.88);
-  --color-attention: rgba(248, 203, 44, 0.88);
+  --color-attention: #{rgba($warning-400, 0.88)};
 
-  --color-importer-link: #2275d7;
+  --color-importer-link: #{$blue-light-600};
 
-  --blue-light-500: #{$blue-light-500};
   --color-green-ui: var(--color-progress-bar);
   --color-green: var(--color-success);
-  --color-blue: #{$blue-light-500};
-  --color-red: rgba(252, 93, 93, 0.88);
-  --color-yellow: rgba(248, 203, 44, 0.88);
+  --color-blue: var(--color-emphasis);
+  --color-red: var(--color-text-error);
+  --color-yellow: var(--color-attention);
   --importer-link: var(--color-importer-link);
 }
-

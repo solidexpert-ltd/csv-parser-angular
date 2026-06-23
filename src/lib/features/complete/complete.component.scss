@@ -17,7 +17,7 @@
   margin-bottom: var(--m);
 
   &.success {
-    background: rgba(18, 183, 106, 0.15);
+    background: var(--color-success-subtle);
     color: var(--color-success);
   }
 

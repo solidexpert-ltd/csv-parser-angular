@@ -24,7 +24,7 @@
 
   &.drag-active {
     border-color: var(--color-primary);
-    background: rgba(122, 94, 248, 0.05);
+    background: var(--color-primary-subtle);
   }
 
   p {

@@ -4,14 +4,14 @@
   color-scheme: dark;
 
   // BACKGROUND
-
   --color-background: #0e1116;
   --color-background-main: var(--color-background);
   --color-background-modal: #171a20;
   --color-background-modal-hover: #2e323c;
   --color-background-modal-veil: #0e1116;
   --color-background-modal-shadow: #0e1116;
-  --color-background-modal-shade: #171a20;
+  --color-background-modal-shade: #1f2229;
+  --color-background-modal-backdrop: #{rgba(#0e1116, 0.85)};
 
   --color-tertiary: #{$gray-900};
   --color-tertiary-hover: #{$gray-800};
@@ -22,7 +22,6 @@
   --color-background-menu-hover: #{$gray-800};
 
   // TEXT
-
   --color-text-strong: #{$gray-100};
   --color-text: #{$gray-300};
   --color-text-soft: #{$gray-500};
@@ -30,14 +29,12 @@
   --color-text-on-tertiary: #{$base-white};
   --color-text-on-tertiary-disabled: #{$gray-500};
 
-  --color-error: #{$error-800};
   --color-text-error: #{$error-500};
   --color-background-error: #{$error-500};
   --color-background-error-hover: #{$error-600};
   --color-background-error-soft: #{$error-200};
 
   // INPUT
-
   --color-input-background: #{$gray-900};
   --color-input-background-soft: #{$gray-800};
   --color-input-border: #{$gray-700};
@@ -45,43 +42,46 @@
   --color-input-text-disabled: #{$gray-700};
   --color-input-disabled: #171a20;
 
-  --color-border: #{$gray-800};
-
   --color-background-small-button-selected: #{$gray-700};
   --color-background-small-button-hover: #{$gray-900};
-  --color-text-small-button: $base-white;
+  --color-text-small-button: #{$base-white};
 
   // BUTTON
-
   --color-button: #{$primary-50};
   --color-button-hover: #{$primary-100};
   --color-button-disabled: #{$primary-100};
-
   --color-button-text: #171a20;
   --color-button-text-disabled: #171a20;
-
-  --color-button-border: transparent;
+  --color-button-border: #{$gray-700};
 
   // BORDER
-
   --color-border: #{$gray-700};
   --color-border-soft: #{$gray-800};
+  --color-border-dashed: #{$gray-700};
 
   // ICONS
-
   --color-icon: #{$gray-300};
 
-  // SHADOW
+  // SHADOW & FOCUS
+  --color-bisel: #{rgba($base-white, 0.05)};
+  --shadow-modal: 0 25px 50px -12px #{rgba($base-black, 0.5)};
+  --shadow-content: 0 4px 12px #{rgba($base-black, 0.1)};
+  --shadow-dropdown: 0 4px 12px #{rgba($base-black, 0.15)};
+  --shadow-tooltip: 0 2px 8px #{rgba($base-black, 0.15)};
+  --shadow-focus-primary: 0 0 0 2px #{rgba($primary-600, 0.2)};
+  --shadow-card: 0 4px 24px #{rgba($base-black, 0.2)};
 
-  --color-bisel: rgba(255, 255, 255, 0.05);
+  // PRIMARY / SUCCESS TINTS
+  --color-primary-subtle: #{rgba($primary-600, 0.05)};
+  --color-primary-muted: #{rgba($primary-600, 0.1)};
+  --color-primary-emphasis: #{rgba($primary-600, 0.2)};
+  --color-primary-text-emphasis: #{$primary-300};
+  --color-success-subtle: #{rgba($success-500, 0.15)};
 
   // BRAND
-
   --color-csv-import-text: var(--color-text);
 
   // STEPPER
-
   --color-stepper: #{$gray-cool-800};
   --color-stepper-active: #{$success-300};
 }
-
