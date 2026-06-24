@@ -26,6 +26,9 @@
       "@angular/common": ["./node_modules/@angular/common"],
       "@angular/forms": ["./node_modules/@angular/forms"],
       "@angular/compiler": ["./node_modules/@angular/compiler"],
+      "tslib": ["./node_modules/tslib"],
+      "papaparse": ["./node_modules/papaparse"],
+      "xlsx": ["./node_modules/xlsx"],
       "@solidexpert/csv-importer-angular": ["../src/public-api.ts"],
       "@solidexpert/csv-importer-angular/*": ["../src/*"]
     }
