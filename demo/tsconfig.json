@@ -21,7 +21,14 @@
     "module": "ES2022",
     "useDefineForClassFields": false,
     "lib": ["ES2022", "dom"],
-    "paths": {}
+    "paths": {
+      "@angular/core": ["./node_modules/@angular/core"],
+      "@angular/common": ["./node_modules/@angular/common"],
+      "@angular/forms": ["./node_modules/@angular/forms"],
+      "@angular/compiler": ["./node_modules/@angular/compiler"],
+      "@solidexpert/csv-importer-angular": ["../src/public-api.ts"],
+      "@solidexpert/csv-importer-angular/*": ["../src/*"]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

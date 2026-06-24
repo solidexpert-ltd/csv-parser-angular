@@ -18,7 +18,6 @@
     "@angular/platform-browser": "~21.2.0",
     "@angular/platform-browser-dynamic": "~21.2.0",
     "@angular/router": "~21.2.0",
-    "@solidexpert/csv-importer-angular": "file:../dist/solidexpert-csv-importer-angular-1.0.0.tgz",
     "papaparse": "^5.4.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.6.0",
