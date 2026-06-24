@@ -98,7 +98,7 @@ jobs:
           else
             # For regular builds, use {angular_version}.0.{run_number} format
             PUBLISH_VERSION="${ANGULAR_VERSION}.0.${BUILD_NUMBER}"
-            PUBLISH_TAG="build"
+            PUBLISH_TAG="latest"
             echo "is_release=false" >> $GITHUB_OUTPUT
           fi
           
