@@ -1,7 +1,7 @@
 {
   "name": "@solidexpert/csv-importer-angular",
   "version": "1.0.0",
-  "description": "Open-source CSV, TSV, and XLS/XLSX file importer for Angular",
+  "description": "Open-source CSV, TSV, and XLS/XLSX file importer component for Angular 22 with column mapping and validation.",
   "publishConfig": {
     "access": "public"
   },
@@ -52,6 +52,5 @@
   "bugs": {
     "url": "https://github.com/solidexpert-ltd/csv-parser-angular/issues"
   },
-  "homepage": "https://github.com/solidexpert-ltd/csv-parser-angular#readme"
+  "homepage": "https://docs.solid.expert/library/csv-importer-angular"
 }
-

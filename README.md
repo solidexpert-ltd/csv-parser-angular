@@ -1,5 +1,11 @@
 # CSV Import Angular
 
+<!-- solidexpert-ecosystem-start -->
+[![npm version](https://img.shields.io/npm/v/%40solidexpert%2Fcsv-importer-angular?color=cb3837&label=npm)](https://www.npmjs.com/package/@solidexpert/csv-importer-angular) [![Docs](https://img.shields.io/badge/docs-docs.solid.expert-3f78e0)](https://docs.solid.expert/library/csv-importer-angular) [![Maintained by Solidexpert](https://img.shields.io/badge/maintained%20by-solid.expert-1f2937)](https://solid.expert)
+
+> **Documentation:** [https://docs.solid.expert/library/csv-importer-angular](https://docs.solid.expert/library/csv-importer-angular) · **npm:** [`@solidexpert/csv-importer-angular`](https://www.npmjs.com/package/@solidexpert/csv-importer-angular) · **GitHub:** [solidexpert-ltd/csv-parser-angular](https://github.com/solidexpert-ltd/csv-parser-angular) · **Website:** [solid.expert](https://solid.expert)
+<!-- solidexpert-ecosystem-end -->
+
 Open-source CSV, TSV, and XLS/XLSX file importer for Angular.
 
 ## Features
